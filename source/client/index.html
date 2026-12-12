@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Точка ввода · Каталог</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="products.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header><nav>
+    <a class="brand" href="#catalog">Точка ввода<span>.</span></a>
+    <a href="#catalog">Каталог</a>
+    <a class="bag" href="#cart">Корзина <b id="count">0</b></a>
+  </nav></header>
+  <main>
+    <section id="catalog">
+      <h1>Компьютерная периферия</h1>
+      <form id="filters">
+        <label>Категория<select id="category"><option value="">Все товары</option></select></label>
+        <fieldset><legend>Цена, ₽</legend>
+          <input id="minimum" aria-label="Цена от" inputmode="numeric" pattern="[0-9]*">
+          <input id="maximum" aria-label="Цена до" inputmode="numeric" pattern="[0-9]*">
+        </fieldset>
+        <button type="reset" class="light">Сбросить</button>
+      </form>
+      <p id="results" role="status"></p>
+      <div id="grid"></div>
+    </section>
+    <section id="cart" hidden>
+      <a href="#catalog">← Продолжить покупки</a>
+      <h1>Корзина</h1>
+      <p id="empty">Корзина пуста. <a href="#catalog">Выбрать товары</a></p>
+      <div class="layout" id="basket">
+        <div id="items"></div>
+        <aside>
+          <h2>Сумма заказа</h2>
+          <p id="units"></p>
+          <p>Самовывоз бесплатно</p>
+          <div class="sum">Итого <strong id="total"></strong></div>
+          <a class="action" href="#checkout">Перейти к оформлению</a>
+        </aside>
+      </div>
+    </section>
+    <section id="checkout" hidden>
+      <a href="#cart">← Вернуться в корзину</a>
+      <h1>Оформление заказа</h1>
+      <form id="order" class="layout">
+        <div class="panel">
+          <h2>Получатель</h2>
+          <label>Имя<input name="customer" autocomplete="given-name" maxlength="60" required pattern=".*\S.*"></label>
+          <label>Телефон<input type="tel" name="phone" autocomplete="tel" required maxlength="24" placeholder="+7 900 000-00-00"></label>
+          <h2>Самовывоз из магазина</h2>
+          <p>Учебная демонстрация. Используйте вымышленные данные.</p>
+          <p id="preview" hidden>Предпросмотр. Для оформления заказа проверьте подключение D1 в Cloudflare и обновите страницу.</p>
+        </div>
+        <aside>
+          <h2>Ваш заказ</h2>
+          <div id="summary"></div>
+          <div class="sum">К оплате <strong id="due"></strong></div>
+          <button id="submit">Подтвердить заказ</button>
+          <p id="error" role="alert"></p>
+        </aside>
+      </form>
+    </section>
+    <section id="success" class="panel" hidden>
+      <h1 id="receipt"></h1>
+      <p id="payment"></p>
+      <a href="#catalog">Вернуться в каталог</a>
+    </section>
+  </main>
+</body>
+</html>
